@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Portfolio PRO</title>
+<style>
+:root{--bg:#f3f5f9;--surface:#fff;--surface2:#f1f4f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent-soft:#e0e7ff;--green:#15803d;--red:#b91c1c;--amber:#b45309;--warn-bg:#fef3c7;--bad-bg:#fee2e2;--ok-bg:#dcfce7}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#161b22;--surface2:#1c232d;--border:#2a3340;--text:#e6edf3;--muted:#8b98a9;--accent:#818cf8;--accent-soft:#272f5a;--green:#4ade80;--red:#f87171;--amber:#fbbf24;--warn-bg:#3a2f12;--bad-bg:#3b1d22;--ok-bg:#12301d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#view{max-width:720px;margin:0 auto;padding:0 16px 16px}
+h1{font-size:24px;margin:18px 0 2px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.chip.on{background:var(--ok-bg);color:var(--green)}.chip.off{background:var(--warn-bg);color:var(--amber)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0}
+.grid .card{margin:0}
+.k{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:21px;font-weight:700;margin-top:2px;word-break:break-word}
+.s{font-size:11px;color:var(--muted)}
+.big .v{font-size:28px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row .l{min-width:0}.row .r{text-align:right;white-space:nowrap}
+.t{font-weight:700}
+.sec{font-size:15px;font-weight:700;margin:18px 0 6px}
+.alert{padding:9px 12px;border-radius:10px;margin:6px 0;font-size:13px}
+.alert.warn{background:var(--warn-bg);color:var(--amber)}.alert.bad{background:var(--bad-bg);color:var(--red)}.alert.ok{background:var(--ok-bg);color:var(--green)}
+label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 3px;text-transform:uppercase}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:11px 12px;appearance:none;-webkit-appearance:none}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+button.danger{background:var(--bad-bg);color:var(--red)}
+button.small{padding:6px 10px;font-size:13px;border-radius:8px}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:14px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:8px 13px;white-space:nowrap;font-size:14px}
+.seg button.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;background:none;color:var(--muted);padding:6px 2px;font-size:11px;border-radius:10px}
+nav button b{display:block;font-size:20px;line-height:1.1}
+nav button.act{color:var(--accent)}
+nav button.plus b{background:var(--accent);color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;margin:-14px auto 0;box-shadow:0 3px 10px #0004}
+.sheet-bg{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;font-size:14px;max-width:90vw;text-align:center}
+.toast.err{background:#b91c1c}
+.pend{border-left:4px solid var(--amber)}
+.err-t{color:var(--red);font-size:12px;margin-top:2px}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:28px 0}
+.login{max-width:360px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login .logo{width:76px;height:76px;border-radius:18px;margin:0 auto 12px}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<nav id="nav"></nav>
+<script>
+"use strict";
+const $ = (s, e = document) => e.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let S = LS.get("state", null), Q = LS.get("queue", []), token = LS.get("token", null);
+let hide = LS.get("hide", false), page = "home", addTab = LS.get("addTab", "tx"), moreTab = "gold", online = navigator.onLine;
+let lastError = "", syncing = false;
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const N = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? null : +v;
+const cur = () => (S && S.currency) || "EGP";
+const fm = (v, d = 2) => N(v) === null ? "—" : hide ? "••••" : (+v).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: d});
+const fq = v => N(v) === null ? "—" : (+v).toLocaleString(undefined, {maximumFractionDigits: 4});
+const fp = v => N(v) === null ? "—" : hide ? "••" : ((+v) * 100).toFixed(2) + "%";
+const cl = v => N(v) === null || +v === 0 ? "" : (+v > 0 ? "pos" : "neg");
+const save = () => { LS.set("queue", Q); LS.set("state", S); };
+
+// ───────────── network ─────────────
+async function api(path, body) {
+  const opt = body === undefined ? {headers: {"X-Token": token || ""}} :
+    {method: "POST", headers: {"X-Token": token || "", "Content-Type": "application/json"}, body: JSON.stringify(body)};
+  let r;
+  try { r = await fetch(path, opt); } catch (e) { online = false; paintStatus(); throw {offline: true}; }
+  online = true;
+  if (r.status === 401 && path !== "/api/login") { token = null; LS.del("token"); render(); throw {auth: true}; }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok && path !== "/api/login") throw {message: j.error || ("Error " + r.status)};
+  return {ok: r.ok, status: r.status, json: j};
+}
+async function refresh(quiet, auto) {
+  if (!token) return;
+  const keep = auto && page === "add";                 // never wipe a form while somebody is typing in it
+  try {
+    const r = await api("/api/state");
+    S = r.json; save(); lastError = ""; if (!keep) render(); else paintStatus();
+  } catch (e) { if (!quiet && !e.offline && !e.auth) toast(e.message || "Could not refresh", true); if (!keep) render(); }
+}
+async function syncNow(manual) {
+  if (syncing || !token) return;
+  if (!Q.length) { if (manual) await refresh(); return; }
+  syncing = true; paintStatus();
+  try {
+    const r = await api("/api/sync", {ops: Q.map(({cid, kind, data}) => ({cid, kind, data}))});
+    const byCid = {}; (r.json.results || []).forEach(x => byCid[x.cid] = x);
+    let okN = 0, badN = 0;
+    Q = Q.filter(q => {
+      const x = byCid[q.cid];
+      if (x && x.ok) { okN++; return false; }
+      if (x) { q.error = x.error || "Rejected"; badN++; }
+      return true;
+    });
+    if (r.json.state) S = r.json.state;
+    save();
+    if (okN) toast(okN + " entr" + (okN > 1 ? "ies" : "y") + " synced ✔");
+    if (badN) toast(badN + " entr" + (badN > 1 ? "ies were" : "y was") + " rejected - see Home", true);
+  } catch (e) { if (manual && e.offline) toast("Still offline - entries are saved on this device", true); }
+  syncing = false; if (page === "add" && !Q.length) paintStatus(); else render();
+}
+function enqueue(kind, data, label) {
+  Q.push({cid: uid(), kind, data, label, ts: Date.now()}); save();
+  if (online) { toast("Saving…"); syncNow(); }
+  else { toast("Saved on this device - will sync when online"); render(); }
+}
+window.addEventListener("online", () => { online = true; syncNow(true); });
+window.addEventListener("offline", () => { online = false; paintStatus(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { online = navigator.onLine; syncNow(true); } });
+
+// ───────────── ui helpers ─────────────
+function toast(msg, bad) {
+  const t = document.createElement("div"); t.className = "toast" + (bad ? " err" : ""); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2800);
+}
+function status() {
+  const pend = Q.length ? ` · ${Q.length} waiting` : "";
+  return online ? `<span class="chip on">● online${pend}</span>` : `<span class="chip off">● offline${pend}</span>`;
+}
+function paintStatus() { const e = $("#st"); if (e) e.innerHTML = status(); }
+function sheet(html, onMount) {
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<div class="sheet">${html}</div>`;
+  bg.addEventListener("click", e => { if (e.target === bg) bg.remove(); });
+  document.body.appendChild(bg);
+  if (onMount) onMount(bg.firstElementChild, () => bg.remove());
+  return bg;
+}
+const opts = (arr, sel) => arr.map(x => `<option ${String(x) === String(sel) ? "selected" : ""}>${esc(x)}</option>`).join("");
+const kpi = (k, v, s, c, big) => `<div class="card ${big ? "big" : ""}"><div class="k">${k}</div><div class="v ${c || ""}">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+
+// ───────────── pages ─────────────
+function render() {
+  const v = $("#view");
+  if (!token) { $("#nav").style.display = "none"; return loginView(v); }
+  $("#nav").style.display = "";
+  if (!S) { v.innerHTML = `<h1>Portfolio</h1><div class="empty">${online ? "Loading…" : "Offline and no saved data yet.<br>Open the app once while online."}</div>`; paintNav(); if (online) refresh(true); return; }
+  const fn = {home, holdings, add, prices, more}[page] || home;
+  const y = window.scrollY; v.innerHTML = fn(); paintNav(); bind(); window.scrollTo(0, y);
+}
+function paintNav() {
+  const items = [["home", "▦", "Home"], ["holdings", "◔", "Holdings"], ["add", "＋", "Add"], ["prices", "＄", "Prices"], ["more", "☰", "More"]];
+  $("#nav").innerHTML = items.map(([k, i, t]) => `<button data-nav="${k}" class="${page === k ? "act" : ""} ${k === "add" ? "plus" : ""}"><b>${i}</b>${t}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => { page = b.dataset.nav; window.scrollTo(0, 0); render(); });
+}
+function head(title) {
+  return `<div class="top"><div><h1>${title}</h1><div class="sub">${S ? "Data from " + esc(S.generated) : ""}</div></div><div style="padding-top:22px"><span id="st">${status()}</span></div></div>`;
+}
+function pendingBox() {
+  if (!Q.length) return "";
+  return `<div class="card pend"><div class="k">Waiting to sync (${Q.length})</div>` + Q.map((q, i) =>
+    `<div class="row"><div class="l"><div class="t">${esc(q.label)}</div>${q.error ? `<div class="err-t">${esc(q.error)}</div>` : `<div class="s">saved on this device</div>`}</div>
+     <div class="r"><button class="ghost small" data-discard="${i}">Discard</button></div></div>`).join("") +
+    `<button class="ghost full" data-act="sync">${online ? "Sync now" : "Try again"}</button></div>`;
+}
+function home() {
+  const d = S.dashboard, c = cur();
+  const alerts = (S.alerts || []).map(([k, t]) => `<div class="alert ${k}">${esc(t)}</div>`).join("");
+  const top = [...S.holdings].sort((a, b) => (N(b.Value) ?? b.Cost) - (N(a.Value) ?? a.Cost)).slice(0, 5);
+  return head("Home") + (S.error ? `<div class="alert bad">${esc(S.error)}</div>` : "") + pendingBox() +
+    kpi("Grand total (stocks + cash box + clouds + gold)", `${fm(d.B_value)} <span class="s">${esc(c)}</span>`, "profit " + fm(d.B_profit), "", true) +
+    `<div class="grid">` +
+    kpi("True profit", fm(d.true_profit), "value − net deposited", cl(d.true_profit)) +
+    kpi("True return", fp(d.true_pct), "XIRR " + (d.xirr == null ? "n/a" : fp(d.xirr)), cl(d.true_pct)) +
+    kpi("Stocks portfolio", fm(d.A_value), "profit " + fm(d.A_profit), "") +
+    kpi("Net deposited", fm(d.net_deposited), "broker cash " + fm(d.broker_cash), "") +
+    kpi("Paid for held stocks", fm(d.held_stocks), "cash box " + fm(d.held_cashbox), "") +
+    kpi("Paid for held gold", fm(d.gold_cost), "total paid for held: " + fm(d.held_stocks + d.held_cashbox + d.gold_cost), "") +
+    kpi("Gold", fm(d.gold_value), fq(d.gold_grams) + " g · P/L " + fm(d.gold_unreal + d.gold_realized), "") +
+    kpi("Clouds", fm(d.clouds_final), "interest " + fm(d.clouds_interest) + " @ " + d.clouds_rate + "%", "") +
+    `</div>` + (alerts ? `<div class="sec">Alerts</div>${alerts}` : "") +
+    `<div class="sec">Biggest positions</div><div class="card">${top.length ? top.map(holdRow).join("") : '<div class="empty">No open positions</div>'}</div>` +
+    `<button class="ghost full" data-act="refresh">⟳ Refresh</button>`;
+}
+function holdRow(h) {
+  const val = N(h.Value);
+  return `<div class="row"><div class="l"><div class="t">${esc(h.Stock)} <span class="s">${esc(h.Source)}</span></div><div class="s">${fq(h.Shares)} sh · avg ${fq(h.Avg)}${N(h.Price) !== null ? " · last " + fq(h.Price) : " · no price"}</div></div>
+  <div class="r"><div class="t">${fm(val ?? h.Cost)}</div><div class="s ${cl(h.Unreal)}">${val === null ? "at cost" : fm(h.Unreal) + " (" + fp(h.UnrealPct) + ")"}</div></div></div>`;
+}
+function holdings() {
+  const rows = [...S.holdings].sort((a, b) => a.Stock.localeCompare(b.Stock));
+  const tot = rows.reduce((a, h) => a + (N(h.Value) ?? h.Cost), 0), un = rows.reduce((a, h) => a + (N(h.Unreal) ?? 0), 0);
+  return head("Holdings") + `<div class="grid">${kpi("Market value", fm(tot), "", "")}${kpi("Unrealized", fm(un), "", cl(un))}</div>` +
+    `<div class="card">${rows.length ? rows.map(holdRow).join("") : '<div class="empty">No open positions</div>'}</div>`;
+}
+
+// add forms
+const FEE_TYPES = ["BUY", "SELL"];
+function calcFee(preset, typ, q, p) {
+  const pr = (S.presets || []).find(x => x.name === preset);
+  if (!pr || pr.name === "Manual" || !FEE_TYPES.includes(typ)) return null;
+  const val = q * p; if (val <= 0) return 0;
+  return Math.round((Math.max(+pr.min_fee || 0, val * (+pr.commission_pct || 0) / 100) + val * (+pr.other_pct || 0) / 100 + (+pr.fixed || 0)) * 100) / 100;
+}
+function add() {
+  const tabs = [["tx", "Stock"], ["cb", "Cash Box"], ["gold", "Gold"], ["cf", "Money in/out"], ["cl", "Clouds"]];
+  return head("Add entry") + pendingBox() +
+    `<div class="seg">${tabs.map(([k, t]) => `<button data-tab="${k}" class="${addTab === k ? "act" : ""}">${t}</button>`).join("")}</div>
+     <div class="card"><form id="f" autocomplete="off">${form(addTab)}<button class="full" type="submit">Save entry</button>
+     <div class="s" style="margin-top:8px">${online ? "" : "Offline: it is saved on this device and sent automatically when you are online."}</div></form></div>`;
+}
+function form(tab) {
+  const dt = `<label>Date</label><input type="date" name="Date" value="${today()}" required>`;
+  const notes = `<label>Notes</label><input name="Notes" placeholder="optional">`;
+  if (tab === "tx" || tab === "cb") return dt + `
+    <label>Stock</label><input name="Stock" list="syms" autocapitalize="characters" required><datalist id="syms">${(S.symbols || []).map(s => `<option>${esc(s)}</option>`).join("")}</datalist>
+    <div class="two"><div><label>Type</label><select name="Type">${opts(S.types, "BUY")}</select></div>
+    <div><label>Quantity</label><input name="Quantity" type="number" step="any" inputmode="decimal"></div></div>
+    <div class="two"><div><label>Price / share</label><input name="Price" type="number" step="any" inputmode="decimal"></div>
+    <div><label>Fee preset</label><select name="preset">${opts((S.presets || []).map(p => p.name), S.default_preset)}</select></div></div>
+    <div class="two"><div><label>Fees</label><input name="Fees" type="number" step="any" inputmode="decimal"></div>
+    <div><label id="invl">Invoice total</label><input name="Invoice Total" type="number" step="any" inputmode="decimal" placeholder="auto"></div></div>
+    <div id="ratio" style="display:none"><label>Action ratio (split, e.g. 2:1)</label><input name="Action Ratio"></div>` + notes;
+  if (tab === "gold") return dt + `
+    <div class="two"><div><label>Type</label><select name="Type">${opts(["BUY", "SELL"], "BUY")}</select></div>
+    <div><label>Karat</label><select name="Karat">${opts(S.karats, S.gold.default_karat)}</select></div></div>
+    <div class="two"><div><label>Grams</label><input name="Grams" type="number" step="any" inputmode="decimal" required></div>
+    <div><label>Price / gram</label><input name="Price" type="number" step="any" inputmode="decimal" required></div></div>
+    <div class="two"><div><label>Fees</label><input name="Fees" type="number" step="any" inputmode="decimal"></div>
+    <div><label>Invoice (auto)</label><input id="ginv" readonly></div></div>` + notes;
+  if (tab === "cf") return dt + `<div class="two"><div><label>Type</label><select name="Type">${opts(["DEPOSIT", "WITHDRAW"], "DEPOSIT")}</select></div>
+    <div><label>Flow</label><select name="Flow Type">${opts(S.flow_types, "NORMAL")}</select></div></div>
+    <label>Amount</label><input name="Amount" type="number" step="any" inputmode="decimal" required>` + notes;
+  return dt + `<label>Type</label><select name="Type">${opts(["DEPOSIT", "WITHDRAW"], "DEPOSIT")}</select>
+    <label>Amount</label><input name="Amount" type="number" step="any" inputmode="decimal" required>` + notes;
+}
+function formData(f) { const o = {}; new FormData(f).forEach((v, k) => o[k] = String(v).trim()); return o; }
+function bindAdd() {
+  const f = $("#f"); if (!f) return;
+  const tab = addTab;
+  if (tab === "tx" || tab === "cb") {
+    let feeTouched = false;
+    const upd = e => {
+      const d = formData(f), typ = d.Type;
+      $("#ratio").style.display = typ === "SPLIT" ? "" : "none";
+      if (e && e.target.name === "Fees") feeTouched = true;
+      if (!feeTouched || e && e.target.name === "preset") {
+        const fee = calcFee(d.preset, typ, +d.Quantity || 0, +d.Price || 0);
+        if (fee !== null) f.Fees.value = fee; else if (e && e.target.name === "preset") f.Fees.value = "";
+      }
+      const q = +d.Quantity || 0, p = +d.Price || 0, fe = +f.Fees.value || 0;
+      f["Invoice Total"].placeholder = FEE_TYPES.includes(typ) && q && p ? ((typ === "SELL" ? q * p - fe : q * p + fe)).toFixed(2) + " (auto)" : "auto";
+    };
+    f.addEventListener("input", upd); f.addEventListener("change", upd);
+  } else if (tab === "gold") {
+    const upd = () => { const d = formData(f), g = +d.Grams || 0, p = +d.Price || 0, fe = +d.Fees || 0; $("#ginv").value = g && p ? (d.Type === "SELL" ? g * p - fe : g * p + fe).toFixed(2) : ""; };
+    f.addEventListener("input", upd); f.addEventListener("change", upd);
+  }
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = formData(f); let kind, data, label;
+    if (tab === "tx" || tab === "cb") {
+      if (!d.Stock) return toast("Enter the stock symbol", true);
+      if (d.Type === "SPLIT" ? !d["Action Ratio"] : (!+d.Quantity && d.Type !== "CASH DIVIDEND")) return toast("Enter the quantity", true);
+      d.sheet = tab === "tx" ? "Transactions" : "CashBox"; kind = "tx"; data = d;
+      label = `${d.Type} ${d.Stock.toUpperCase()} ${d.Quantity || ""}${d.Price ? " @ " + d.Price : ""} · ${d.Date}${tab === "cb" ? " (Cash Box)" : ""}`;
+    } else if (tab === "gold") {
+      if (!+d.Grams || !+d.Price) return toast("Enter grams and price", true);
+      kind = "gold"; data = d; label = `GOLD ${d.Type} ${d.Grams} g ${d.Karat}k @ ${d.Price} · ${d.Date}`;
+    } else if (tab === "cf") {
+      if (!(+d.Amount >= 0) || d.Amount === "") return toast("Enter the amount", true);
+      kind = "cashflow"; data = d; label = `${d.Type} ${d.Amount} · ${d.Date}`;
+    } else {
+      if (!+d.Amount) return toast("Enter the amount", true);
+      kind = "clouds"; data = d; label = `Clouds ${d.Type} ${d.Amount} · ${d.Date}`;
+    }
+    enqueue(kind, data, label);
+    f.reset(); f.Date.value = today();
+  });
+}
+
+// prices
+function prices() {
+  const g = S.gold, f = S.fetch || {};
+  const rows = S.prices.filter(p => p.shares > 0 || p.watch || p.price);
+  return head("Prices") +
+    `<button class="full ${online ? "" : "ghost"}" data-act="fetch" ${online ? "" : "disabled"}>🌐 Fetch online (${esc(f.source || "")})</button>` +
+    `<div class="sec">Gold price per gram</div><div class="card"><div class="two" style="grid-template-columns:repeat(3,1fr)">${S.karats.slice().sort((a, b) => b - a).map(k =>
+      `<div><label>${k}k</label><input data-gk="${k}" type="number" step="any" inputmode="decimal" value="${g.prices[k] || ""}"></div>`).join("")}</div>
+      <div class="s" style="margin-top:6px">Leave one empty to derive it from another. ${g.updated ? "Updated " + esc(g.updated) : ""}</div>
+      <button class="ghost full" data-act="goldprices">Save gold prices</button></div>` +
+    `<div class="sec">Stock prices <span class="s">(tap to edit)</span></div><div class="card">` + (rows.length ? rows.map(p =>
+      `<div class="row" data-price="${esc(p.Stock)}"><div class="l"><div class="t">${esc(p.Stock)} ${p.watch ? "★" : ""}</div><div class="s">${p.shares ? fq(p.shares) + " sh · " : ""}${esc(p.updated || "no date")}${p.target ? " · 🎯 " + fq(p.target) : ""}${p.stop ? " · ⛔ " + fq(p.stop) : ""}</div></div>
+       <div class="r t">${N(p.price) === null ? '<span class="muted">no price</span>' : fq(p.price)}</div></div>`).join("") : '<div class="empty">No stocks yet</div>') + `</div>`;
+}
+function priceSheet(sym) {
+  const p = S.prices.find(x => x.Stock === sym) || {Stock: sym};
+  sheet(`<h2 style="margin:0 0 6px">${esc(sym)}</h2><form id="pf">
+    <label>Last price</label><input name="price" type="number" step="any" inputmode="decimal" value="${p.price ?? ""}">
+    <div class="two"><div><label>Target</label><input name="target" type="number" step="any" inputmode="decimal" value="${p.target ?? ""}"></div>
+    <div><label>Stop-loss</label><input name="stop" type="number" step="any" inputmode="decimal" value="${p.stop ?? ""}"></div></div>
+    <label>Watchlist</label><select name="watch">${opts(["YES", "NO"], p.watch ? "YES" : "NO")}</select>
+    <button class="full" type="submit">Save</button></form>`, (el, close) => {
+    $("#pf", el).addEventListener("submit", e => {
+      e.preventDefault(); const d = formData(e.target), u = {watch: d.watch === "YES", target: d.target, stop: d.stop};
+      if (d.price) u.price = d.price;
+      enqueue("prices", {updates: {[sym]: u}}, `Price ${sym}${d.price ? " = " + d.price : ""}`); close();
+    });
+  });
+}
+
+// more
+function more() {
+  const tabs = [["gold", "Gold"], ["clouds", "Clouds"], ["money", "Money"], ["hist", "Trades"], ["set", "Settings"]];
+  return head("More") + `<div class="seg">${tabs.map(([k, t]) => `<button data-mtab="${k}" class="${moreTab === k ? "act" : ""}">${t}</button>`).join("")}</div>` + ({gold: goldView, clouds: cloudsView, money: moneyView, hist: histView, set: setView}[moreTab])();
+}
+function goldView() {
+  const g = S.gold;
+  return `<div class="grid">${kpi("Value", fm(g.value), fq(g.grams) + " g", "")}${kpi("Unrealized", fm(g.unreal), "realized " + fm(g.realized), cl(g.unreal))}</div>
+  <div class="sec">By karat</div><div class="card">${g.by_karat.length ? g.by_karat.map(b => `<div class="row"><div class="l"><div class="t">${b.karat}k · ${fq(b.grams)} g</div><div class="s">avg ${fq(b.avg)} · price ${b.price ? fq(b.price) : "—"}</div></div>
+  <div class="r"><div class="t">${fm(b.value)}</div><div class="s ${cl(b.unreal)}">${fm(b.unreal)}</div></div></div>`).join("") : '<div class="empty">No gold yet</div>'}</div>
+  <div class="sec">Recent gold trades</div>` + histList("Gold", g.rows, r => `${r.Type} ${fq(r.Grams)} g ${r.Karat || ""}k @ ${fq(r.Price)}`, r => fm(r["Invoice Total"]));
+}
+function cloudsView() {
+  const d = S.dashboard;
+  return `<div class="grid">${kpi("Balance", fm(d.clouds_final), "", "")}${kpi("Interest", fm(d.clouds_interest), d.clouds_rate + "% / yr daily", cl(d.clouds_interest))}</div><div class="sec">Movements</div>` +
+    histList("Clouds", S.recent.Clouds, r => r.Type, r => fm(r.Amount));
+}
+function moneyView() {
+  const d = S.dashboard;
+  return `<div class="grid">${kpi("Net deposited", fm(d.net_deposited), "", "")}${kpi("Broker cash", fm(d.broker_cash), "", cl(d.broker_cash))}</div><div class="sec">Movements</div>` +
+    histList("CashFlows", S.recent.CashFlows, r => r.Type + (r["Flow Type"] && r["Flow Type"] !== "NORMAL" ? " · " + r["Flow Type"] : ""), r => fm(r.Amount));
+}
+function histView() {
+  const both = [...S.recent.Transactions.map(r => ({...r, _sheet: "Transactions"})), ...S.recent.CashBox.map(r => ({...r, _sheet: "CashBox"}))]
+    .sort((a, b) => String(b.Date).localeCompare(String(a.Date))).slice(0, 60);
+  return `<div class="s" style="margin-bottom:6px">Latest 60 · deleting needs an internet connection</div><div class="card">${both.length ? both.map(r =>
+    `<div class="row"><div class="l"><div class="t">${esc(r.Stock)} · ${esc(r.Type)}${r._sheet === "CashBox" ? ' <span class="s">Cash Box</span>' : ""}</div><div class="s">${esc(r.Date)} · ${fq(r.Quantity)} @ ${fq(r.Price)}${r.Notes ? " · " + esc(r.Notes) : ""}</div></div>
+    <div class="r"><div class="t">${fm(r["Invoice Total"])}</div><button class="danger small" data-del="${r._sheet}|${r._row}|${esc(r.Date)}|${esc(r.Type)}">Delete</button></div></div>`).join("") : '<div class="empty">No trades</div>'}</div>`;
+}
+function histList(sheet, rows, title, amt) {
+  return `<div class="card">${rows.length ? rows.map(r => `<div class="row"><div class="l"><div class="t">${esc(title(r))}</div><div class="s">${esc(r.Date)}${r.Notes ? " · " + esc(r.Notes) : ""}</div></div>
+  <div class="r"><div class="t">${amt(r)}</div><button class="danger small" data-del="${sheet}|${r._row}|${esc(r.Date)}|${esc(r.Type)}">Delete</button></div></div>`).join("") : '<div class="empty">Nothing yet</div>'}</div>`;
+}
+function setView() {
+  return `<div class="card"><div class="row"><div class="l"><div class="t">Hide amounts</div><div class="s">Shows •••• instead of numbers</div></div><div class="r"><button class="ghost small" data-act="hide">${hide ? "Show" : "Hide"}</button></div></div>
+  <div class="row"><div class="l"><div class="t">Sync</div><div class="s">${online ? "Online" : "Offline"} · ${Q.length} waiting</div></div><div class="r"><button class="ghost small" data-act="sync">Sync now</button></div></div>
+  <div class="row"><div class="l"><div class="t">Log out</div><div class="s">Unsent entries stay on this device</div></div><div class="r"><button class="danger small" data-act="logout">Log out</button></div></div></div>
+  <div class="s">Tip: in Safari tap Share → Add to Home Screen to use it like an app.</div>`;
+}
+
+// events
+function bind() {
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { addTab = b.dataset.tab; LS.set("addTab", addTab); render(); });
+  document.querySelectorAll("[data-mtab]").forEach(b => b.onclick = () => { moreTab = b.dataset.mtab; render(); });
+  document.querySelectorAll("[data-discard]").forEach(b => b.onclick = () => { Q.splice(+b.dataset.discard, 1); save(); render(); });
+  document.querySelectorAll("[data-price]").forEach(r => r.onclick = () => priceSheet(r.dataset.price));
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => deleteRow(b.dataset.del));
+  document.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.act, b));
+  bindAdd();
+}
+async function act(a, btn) {
+  if (a === "sync") return syncNow(true);
+  if (a === "refresh") { await refresh(); return toast("Refreshed"); }
+  if (a === "hide") { hide = !hide; LS.set("hide", hide); return render(); }
+  if (a === "logout") { token = null; LS.del("token"); return render(); }
+  if (a === "goldprices") {
+    const d = {}; document.querySelectorAll("[data-gk]").forEach(i => d[i.dataset.gk] = i.value);
+    if (!Object.values(d).some(v => +v > 0)) return toast("Enter at least one price", true);
+    return enqueue("gold_prices", d, "Gold prices " + Object.entries(d).filter(e => e[1]).map(e => e[0] + "k=" + e[1]).join(" "));
+  }
+  if (a === "fetch") {
+    btn.disabled = true; btn.textContent = "Fetching…";
+    try {
+      const r = await api("/api/fetch", {});
+      if (r.json.state) { S = r.json.state; save(); }
+      if (r.json.ok === false) toast(r.json.error || "Fetch failed", true);
+      else { toast("Prices updated" + ((r.json.notes || []).length ? " (some missing)" : "")); if ((r.json.notes || []).length) setTimeout(() => alert("Could not fetch:\n\n" + r.json.notes.join("\n")), 200); }
+    } catch (e) { if (e.offline) toast("You are offline", true); else if (!e.auth) toast(e.message || "Fetch failed", true); }
+    render();
+  }
+}
+async function deleteRow(v) {
+  const [sheet, row, date, type] = v.split("|");
+  if (!online) return toast("Deleting needs an internet connection", true);
+  if (!confirm(`Delete this ${sheet} entry (${date} ${type})?`)) return;
+  try {
+    const r = await api("/api/sync", {ops: [{cid: uid(), kind: "delete", data: {sheet, row: +row, sig: {Date: date, Type: type}}}]});
+    const x = r.json.results[0];
+    if (r.json.state) { S = r.json.state; save(); }
+    x.ok ? toast("Deleted") : toast(x.error || "Could not delete", true);
+  } catch (e) { if (!e.auth) toast(e.offline ? "You are offline" : (e.message || "Could not delete"), true); }
+  render();
+}
+
+// login
+function loginView(v) {
+  v.innerHTML = `<div class="login"><img class="logo" src="/icon-192.png" alt=""><h1 style="margin:0 0 4px">Portfolio PRO</h1><div class="sub">Enter the PIN you chose on the computer</div>
+   <form id="lf"><input type="password" name="pin" placeholder="PIN" autocomplete="current-password" required style="text-align:center">
+   <button class="full" type="submit">Log in</button><div id="le" class="err-t" style="margin-top:10px"></div></form>
+   ${Q.length ? `<div class="s" style="margin-top:14px">${Q.length} entr${Q.length > 1 ? "ies are" : "y is"} waiting to sync after login.</div>` : ""}</div>`;
+  $("#lf").addEventListener("submit", async e => {
+    e.preventDefault(); const pin = e.target.pin.value; $("#le").textContent = "";
+    try {
+      const r = await api("/api/login", {pin});
+      if (!r.ok) return $("#le").textContent = r.json.error || "Wrong PIN";
+      token = r.json.token; LS.set("token", token); await refresh(true); await syncNow(); render();
+    } catch (er) { $("#le").textContent = er.offline ? "Cannot reach the server - are you on the same Wi-Fi / VPN?" : (er.message || "Error"); }
+  });
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+render();
+if (token) { refresh(true).then(() => syncNow()); }
+setInterval(() => { if (token && online && !document.hidden) { Q.length ? syncNow() : refresh(true, true); } }, 60000);
+</script>
+</body>
+</html>

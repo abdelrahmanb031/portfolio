@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Portfolio PRO</title>
+<style>
+:root{--bg:#f3f5f9;--surface:#fff;--surface2:#f1f4f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent-soft:#e0e7ff;--green:#15803d;--red:#b91c1c;--amber:#b45309;--warn-bg:#fef3c7;--bad-bg:#fee2e2;--ok-bg:#dcfce7}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#161b22;--surface2:#1c232d;--border:#2a3340;--text:#e6edf3;--muted:#8b98a9;--accent:#818cf8;--accent-soft:#272f5a;--green:#4ade80;--red:#f87171;--amber:#fbbf24;--warn-bg:#3a2f12;--bad-bg:#3b1d22;--ok-bg:#12301d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#view{max-width:760px;margin:0 auto;padding:0 16px 16px}
+h1{font-size:24px;margin:18px 0 2px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.chip.on{background:var(--ok-bg);color:var(--green)}.chip.off{background:var(--warn-bg);color:var(--amber)}.chip.bad{background:var(--bad-bg);color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0}
+.grid .card{margin:0}
+.k{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:21px;font-weight:700;margin-top:2px;word-break:break-word}
+.s{font-size:11px;color:var(--muted)}
+.big .v{font-size:28px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row .l{min-width:0}.row .r{text-align:right;white-space:nowrap}
+.t{font-weight:700}
+.sec{font-size:15px;font-weight:700;margin:18px 0 6px}
+.alert{padding:9px 12px;border-radius:10px;margin:6px 0;font-size:13px}
+.alert.warn{background:var(--warn-bg);color:var(--amber)}.alert.bad{background:var(--bad-bg);color:var(--red)}.alert.ok{background:var(--ok-bg);color:var(--green)}
+label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 3px;text-transform:uppercase}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:11px 12px;appearance:none;-webkit-appearance:none}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+button.danger{background:var(--bad-bg);color:var(--red)}
+button.small{padding:6px 10px;font-size:13px;border-radius:8px}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:14px}
+.btns{display:flex;gap:6px;justify-content:flex-end}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:8px 13px;white-space:nowrap;font-size:14px}
+.seg button.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;background:none;color:var(--muted);padding:6px 2px;font-size:11px;border-radius:10px}
+nav button b{display:block;font-size:20px;line-height:1.1}
+nav button.act{color:var(--accent)}
+nav button.plus b{background:var(--accent);color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;margin:-14px auto 0;box-shadow:0 3px 10px #0004}
+.sheet-bg{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;font-size:14px;max-width:90vw;text-align:center}
+.toast.err{background:#b91c1c}
+.err-t{color:var(--red);font-size:12px;margin-top:2px}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:28px 0}
+.splash{text-align:center;margin-top:22vh;color:var(--muted)}
+.splash img{width:76px;height:76px;border-radius:18px}
+.bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden;margin:12px auto;width:200px}
+.bar i{display:block;height:100%;width:30%;background:var(--accent);animation:sl 1.2s infinite ease-in-out}
+@keyframes sl{0%{margin-left:-30%}100%{margin-left:100%}}
+ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:5px 0}
+code{background:var(--surface2);padding:1px 5px;border-radius:5px;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="view"><div class="splash"><img src="icon-192.png" alt=""><h2>Portfolio PRO</h2><div class="bar"><i></i></div><div id="splashmsg">Starting…</div></div></div>
+<nav id="nav" style="display:none"></nav>
+<script src="pyodide/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
